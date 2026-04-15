@@ -1,0 +1,14 @@
+[Unit]
+Description=Coordinate Transmitter watcher
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/mkdir -p /home/defaultuser/android_storage/Download/GMapsToPureMaps
+ExecStart=/usr/bin/python3 /usr/share/coordinate-transmitter/gmpm_watch.py
+Restart=always
+RestartSec=2
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=default.target
